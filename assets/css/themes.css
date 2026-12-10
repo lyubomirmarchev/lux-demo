@@ -1,0 +1,314 @@
+/* Lux 360 — the look of the prototype.
+   Block A is the product look (ADR-005, refined by ADR-006): index.html and artifact.html set data-theme="a".
+   Blocks B, C and D are the directions that were compared on 1 Dec 2026; only design.html can switch to them.
+   No attribute = the base styles of app.css alone.
+   Fonts come from Google Fonts (see design.html); every family below ships Cyrillic. The "360" mark keeps Outfit. */
+
+/* ------------------------------------------------------------------ Shared hooks (all four themes) */
+html[data-theme] {
+  --font-h: var(--font);
+  --fs: 15px;
+  --rc: 8px;        /* controls: buttons, inputs, menu items */
+  --rf: 14px;       /* field app cards and buttons */
+  --rchip: 999px;
+  --chrome: #0b5468; --chrome-ink: #fff; --chrome-accent: #7dd3e3;   /* field app header */
+  --accent: var(--brand);                                            /* orbit ring of the mark */
+  --tint: #f6fafc;                                                   /* row hover / highlight */
+  --v-a: var(--brand-700); --v-b: var(--brand-200);
+}
+html[data-theme] body { font-size: var(--fs); }
+html[data-theme] :is(h1, h2, h3, .panel-title, .kpi-v, .f-hello, .f-client, .f-title) { font-family: var(--font-h); }
+html[data-theme] .bm-ring { color: var(--accent); }
+html[data-theme] :is(.btn, .icon-btn, .top-link, .nav-item, .seg, .f-mini, .gs-i, .notif, .wk-cell, .ro-note, .ro-bar) { border-radius: var(--rc); }
+html[data-theme] input:not([type=checkbox]):not([type=radio]), html[data-theme] select, html[data-theme] textarea { border-radius: var(--rc); }
+html[data-theme] :is(.modal, .gsearch-dd, .toast, .un-item, .imp-group, .cand, .rule, .layer, .status-def, .exc, .impact-i, .abs-card, .bulk, .mini-tiles div, .plan-sum div, .diff-tiles div, .sticky-actions, .attn-ic) { border-radius: var(--r); }
+html[data-theme] .modal-f { border-radius: 0 0 var(--r) var(--r); }
+html[data-theme] :is(.chip, .tag, .sib, .count, .f-sync) { border-radius: var(--rchip); }
+html[data-theme] .blk { border-radius: var(--r-sm); }
+html[data-theme] :is(.row-link:hover td, .hl td, .attn:hover, .res:hover, .imp-row.on, .table .is-today) { background: var(--tint); }
+html[data-theme] .table tr.grp td { background: var(--surface-2); }
+html[data-theme] .tag:is(.v-out, .v-bank) { background: var(--brand-100); color: var(--brand-800); }
+html[data-theme] .f-variant:not(.v-inout) { background: var(--brand-50); }
+html[data-theme] .rule-var.v-out { background: var(--brand-50); }
+/* Field app */
+html[data-theme] .phone-screen { background: var(--bg); }
+html[data-theme] :is(.sb, .f-top:not(.dark), .f-tabs, .f-daybar) { background: var(--chrome); color: var(--chrome-ink); }
+html[data-theme] .f-daybar button { border-radius: var(--rc); }
+html[data-theme] .f-tabs button.on { border-bottom-color: var(--chrome-accent); }
+html[data-theme] :is(.f-card, .f-hero, .f-sec, .f-contact.big, .f-info, .f-btn) { border-radius: var(--rf); }
+
+/* Letterforms: with lang="bg", IBM Plex, Sofia Sans and Source Serif 4 switch to Bulgarian Cyrillic forms (в, г, д, к, л, т…).
+   C keeps them on purpose (Sofia Sans is built around them); A and D use the international forms so headings and body match. */
+html[data-theme="a"] *, html[data-theme="d"] * { font-feature-settings: "locl" 0; }
+
+/* ------------------------------------------------------------------ A · „Инструмент“, refined (ADR-006) — calm neutral palette, one muted accent, softer shapes.
+   Keeps the compact layout, font and density of ADR-005. Stronger colours (red, amber, orange) are reserved for states that need attention. */
+html[data-theme="a"] {
+  --font: "IBM Plex Sans", "Segoe UI", Arial, sans-serif; --mono: "IBM Plex Mono", Consolas, monospace; --fs: 14px;
+  --brand: #44688a; --brand-700: #375673; --brand-800: #2f4a64; --brand-50: #edf2f6; --brand-100: #dbe5ee; --brand-200: #bccddc;
+  --ink: #1f2328; --ink-2: #434a52; --muted: #626a73; --line: #e3e3df; --line-2: #c4c4be; --bg: #f4f4f1; --surface: #fff; --surface-2: #f8f8f6;
+  --ok: #2f6b4f; --ok-bg: #e6f1ea; --okwarn: #5a6627; --okwarn-bg: #eef1da; --warn: #8a5d14; --warn-bg: #f8edcf; --danger: #b03a3a; --danger-bg: #fbe7e5;
+  --info: #3b5d7d; --info-bg: #edf2f6; --review: #a04c1c; --review-bg: #fbe7d8; --violet: #66508f; --violet-bg: #eee6f6; --dark: #4a5461; --dark-bg: #ececea;
+  --r: 10px; --r-sm: 5px; --rc: 6px; --rf: 12px; --rchip: 5px; --rmodal: 14px;
+  --sh: 0 1px 2px rgba(31, 35, 40, .04); --sh-lg: 0 18px 48px rgba(31, 35, 40, .16), 0 2px 8px rgba(31, 35, 40, .06);
+  --chrome: #2f4a64; --chrome-accent: #a9cfe0; --accent: #44688a; --tint: #f3f6f8;
+  --hover: #ecece8; --danger-700: #963030;
+}
+html[data-theme="c"] .o-side .role-lbl { color: #ff9cc4; }
+html[data-theme="a"] :is(.f-time, .imp-t, .tl-d, .hr, .mono) { font-family: var(--mono); letter-spacing: -.01em; }
+html[data-theme="a"] .ic { stroke-width: 1.75; }
+
+/* Density (unchanged from ADR-005). Compact controls and rows only on wide screens with a mouse: at 1024 px and below, and on touch,
+   app.css keeps its 44 px targets and roomier rows. */
+@media (min-width: 1025px) and (pointer: fine) {
+  html[data-theme="a"] .btn { min-height: 32px; padding: 5px 12px; font-size: 13.5px; }
+  html[data-theme="a"] .btn-sm { min-height: 28px; padding: 3px 9px; font-size: 12.5px; }
+  html[data-theme="a"] .table th { padding: 7px 10px; }
+  html[data-theme="a"] .table td { padding: 6px 10px; }
+}
+html[data-theme="a"] .table th { font-size: 11px; }
+html[data-theme="a"] .card-h { padding: 10px 14px; } html[data-theme="a"] .card-b { padding: 12px 14px; }
+html[data-theme="a"] .o-main { padding: 16px 20px 26px; }
+html[data-theme="a"] .page-h { margin-bottom: 12px; } html[data-theme="a"] .page-h h1 { font-size: 20px; font-weight: 600; }
+
+/* Shell: white top bar, light menu */
+html[data-theme="a"] .o-top { border-bottom-color: var(--line); }
+html[data-theme="a"] .o-side { background: var(--surface-2); border-right-color: var(--line); }
+html[data-theme="a"] .o-side .nav-item { color: var(--ink-2); font-weight: 500; }
+html[data-theme="a"] .o-side .nav-item:hover { background: var(--hover); }
+html[data-theme="a"] .o-side .nav-item.active { background: var(--brand-50); color: var(--brand-800); font-weight: 600; }
+html[data-theme="a"] .o-side .nav-item.active::before { background: var(--brand); }
+/* Sizes only for the full-width menu: the icon rail (≤1280 px) and the phone drawer keep app.css's own sizes and 44 px targets. */
+@media (min-width: 1281px) { html[data-theme="a"] .o-side .nav-item { min-height: 34px; padding-top: 6px; padding-bottom: 6px; font-size: 13.5px; } }
+
+/* Buttons: every variant names its hover and disabled colours, so no state can end up with unreadable text. */
+html[data-theme="a"] .btn { border-color: var(--line-2); }
+html[data-theme="a"] .btn:hover { background: var(--surface-2); border-color: #a4a49d; }
+html[data-theme="a"] .btn-primary:hover { background: var(--brand-700); border-color: var(--brand-700); }
+html[data-theme="a"] .btn-danger:hover { background: var(--danger-700); border-color: var(--danger-700); }
+html[data-theme="a"] .btn-danger-ghost { border-color: #e3b9b6; }
+html[data-theme="a"] .btn-danger-ghost:hover { background: var(--danger-bg); border-color: var(--danger); }
+html[data-theme="a"] .btn-ghost:hover { background: var(--brand-50); border-color: transparent; }
+html[data-theme="a"] .btn.on { background: var(--brand-50); border-color: var(--brand-200); color: var(--brand-800); }
+html[data-theme="a"] :is(.btn, .f-btn):disabled, html[data-theme="a"] :is(.btn, .f-btn):disabled:hover { opacity: 1; background: var(--surface-2); border-color: var(--line); color: var(--muted); cursor: not-allowed; }
+html[data-theme="a"] .icon-btn:hover, html[data-theme="a"] .top-link:hover { background: var(--hover); }
+
+/* Keyboard focus: one visible ring everywhere */
+html[data-theme="a"] :is(a, button, summary, [role="button"], [tabindex]):focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+html[data-theme="a"] :is(input, select, textarea):focus-visible { outline: 2px solid var(--brand-200); outline-offset: 0; border-color: var(--brand); }
+
+/* Radio and checkbox rows: the whole row is the target, with hover, selected and focus states */
+html[data-theme="a"] :is(.radio, .check) { padding: 6px 10px; border-radius: var(--rc); gap: 10px; transition: background-color .12s; }
+html[data-theme="a"] :is(.radio, .check):hover { background: var(--surface-2); }
+html[data-theme="a"] :is(.radio, .check):has(input:checked) { background: var(--brand-50); color: var(--brand-800); }
+html[data-theme="a"] :is(.radio, .check):has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 1px; }
+html[data-theme="a"] :is(.radio, .check) input { flex: none; accent-color: var(--brand); }
+html[data-theme="a"] :is(.radio, .check, .seg-i, .cand, .imp-row, .imp-gh) input:focus-visible { outline: none; }
+html[data-theme="a"] .seg .seg-i.on, html[data-theme="a"] .o-side .seg-i.on { background: var(--brand-50); color: var(--brand-800); box-shadow: inset 0 0 0 1px var(--brand-200); }
+html[data-theme="a"] .seg-i:not(.on):hover { background: var(--surface-2); }
+html[data-theme="a"] .seg-i:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: -2px; }
+html[data-theme="a"] .cand:hover { border-color: var(--line-2); }
+html[data-theme="a"] .cand:has(input:focus-visible), html[data-theme="a"] .imp-row:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: -2px; }
+
+/* Statuses: label + icon + colour */
+html[data-theme="a"] .chip { font-size: 12px; font-weight: 600; padding: 1px 8px; gap: 4px; }
+html[data-theme="a"] .chip .ic { width: 12px; height: 12px; stroke-width: 2; }
+html[data-theme="a"] .chip-muted { background: var(--dark-bg); color: var(--dark); }
+html[data-theme="a"] .tabs { border-bottom-color: var(--line); }
+html[data-theme="a"] .tab.active { color: var(--brand-800); border-bottom-color: var(--brand); }
+html[data-theme="a"] .table th { color: var(--muted); }
+
+/* Schedule blocks: planned is quiet (accent tint); colour grows with the need for attention */
+html[data-theme="a"] .blk { background: var(--info-bg); border-color: var(--brand-100); border-left-color: var(--brand); }
+html[data-theme="a"] .blk.st-in_progress { background: var(--warn-bg); border-color: #e5cf9a; border-left-color: var(--warn); }
+html[data-theme="a"] .blk.st-verified { background: var(--ok-bg); border-color: #bcd6c6; border-left-color: var(--ok); }
+html[data-theme="a"] .blk.st-verified_exc { background: var(--okwarn-bg); border-color: #d3d8ae; border-left-color: var(--okwarn); }
+html[data-theme="a"] .blk.st-review { background: var(--review-bg); border-color: #e6c3a6; border-left-color: var(--review); }
+html[data-theme="a"] .blk.st-not_done { background: var(--danger-bg); border-color: #e6b8b5; border-left-color: var(--danger); }
+html[data-theme="a"] .blk.orphan { background: #fff; border-color: var(--danger); }
+html[data-theme="a"] .blk.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+html[data-theme="a"] .blk .blk-st { width: 12px; height: 12px; }
+html[data-theme="a"] .lg.st-planned { background: var(--info-bg); border-left-color: var(--brand); }
+html[data-theme="a"] .lg.st-in_progress { background: var(--warn-bg); border-left-color: var(--warn); }
+html[data-theme="a"] .lg.st-verified { background: var(--ok-bg); border-left-color: var(--ok); }
+
+/* Dialogs: softly rounded, always inside the viewport, actions pinned to the bottom edge */
+html[data-theme="a"] .modal-back { background: rgba(31, 35, 40, .36); }
+html[data-theme="a"] .modal-h, html[data-theme="a"] .modal-f { flex: none; }
+html[data-theme="a"] .modal-b { flex: 1 1 auto; min-height: 0; }
+@media (min-width: 721px) {
+  html[data-theme="a"] .modal-back { padding: max(16px, 5vh) 16px 16px; }
+  html[data-theme="a"] .modal.modal { border-radius: var(--rmodal); max-height: calc(100vh - max(32px, 10vh)); }
+  html[data-theme="a"] .modal .modal-f { border-radius: 0 0 var(--rmodal) var(--rmodal); }
+}
+@media (max-width: 720px) { html[data-theme="a"] .modal.modal, html[data-theme="a"] .modal .modal-f { border-radius: 0; } }
+
+/* Schedule panel: beside the board on wide screens; below 900 px a selected visit opens as a bottom sheet (the selection stays in the address) */
+html[data-theme="a"] .panel-close { display: none; position: absolute; top: 2px; right: 4px; z-index: 6; }
+html[data-theme="a"] .panel-tab:first-child { border-radius: var(--r) 0 0 0; } html[data-theme="a"] .panel-tab:last-child { border-radius: 0 var(--r) 0 0; }
+html[data-theme="a"] .panel-tab.on { color: var(--brand-800); border-bottom-color: var(--brand); }
+/* Tabs keep their own minimum width (a tab must never shrink under its label and counter); only the long third label wraps. */
+html[data-theme="a"] .panel-tab { flex: 1 1 auto; padding: 8px 5px; font-size: 12.5px; }
+html[data-theme="a"] .panel-tab:last-child { min-width: min-content; }
+@media (max-width: 1280px) and (min-width: 900px) { html[data-theme="a"] .board-wrap.with-panel { grid-template-columns: minmax(0, 1fr) 336px; } }
+@media (max-width: 899px) {
+  html[data-theme="a"] .board-wrap.visit-sheet { margin-bottom: min(64vh, 560px); }
+  html[data-theme="a"] .board-wrap.visit-sheet .board-panel { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 45; max-height: min(64vh, 560px); border-radius: var(--rmodal) var(--rmodal) 0 0; border-bottom: 0; box-shadow: 0 -10px 30px rgba(31, 35, 40, .18); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html[data-theme="a"] .board-wrap.visit-sheet .panel-close { display: inline-flex; }
+  html[data-theme="a"] .board-wrap.visit-sheet .panel-tabs { padding-right: 48px; background: var(--surface-2); border-radius: var(--rmodal) var(--rmodal) 0 0; }
+  html[data-theme="a"] .board-wrap.visit-sheet .panel-tab:first-child { border-radius: var(--rmodal) 0 0 0; }
+  html[data-theme="a"] .board-wrap.visit-sheet .panel-tab:last-child { border-radius: 0; }
+  html[data-theme="a"] .board-wrap.visit-sheet .panel-f { position: static; box-shadow: none; }
+}
+
+/* Schedule block on hover or keyboard focus: it widens in place to show the whole visit (time range, status, client, site, address).
+   It is absolutely positioned, so neighbours do not move; the height stays the same, so the board never grows. */
+html[data-theme="a"] .blk .blk-x { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) {
+  html[data-theme="a"] .blk:is(:hover, :focus-visible) { width: max-content !important; min-width: var(--w); max-width: 360px; z-index: 30; filter: none; box-shadow: 0 6px 18px rgba(31, 35, 40, .16), 0 1px 3px rgba(31, 35, 40, .1); animation: blk-open .12s ease-out; }
+  html[data-theme="a"] .blk:is(:hover, :focus-visible) .blk-x { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-weight: 500; color: var(--ink-2); }
+  html[data-theme="a"] .blk:is(:hover, :focus-visible) .blk-c .blk-x { color: var(--muted); }
+  html[data-theme="a"] .blk:is(:hover, :focus-visible) :is(.blk-n, .blk-c) { overflow: hidden; text-overflow: ellipsis; padding-right: 4px; }
+  html[data-theme="a"] .blk.dim:is(:hover, :focus-visible) { opacity: 1; }
+}
+@keyframes blk-open { from { clip-path: inset(0 calc(100% - var(--w)) 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { html[data-theme="a"] .blk:is(:hover, :focus-visible) { animation: none; } }
+
+/* Initials: one quiet tint instead of eight unrelated colours (the warning avatar of „Без изпълнител“ keeps its red). */
+html[data-theme="a"] .avatar:not([style*="--danger"]) { background: var(--brand-50) !important; color: var(--brand-800); box-shadow: inset 0 0 0 1px var(--brand-100); }
+/* The hours row is a header, not a lane: it keeps its 30 px on touch and narrow screens too. */
+html[data-theme="a"] .lane.lane-axis { min-height: 30px; }
+
+/* Field app: four facts per card readable at 360 px, primary action 52 px */
+html[data-theme="a"] .f-card-top { flex-wrap: wrap; row-gap: 4px; }
+html[data-theme="a"] .f-client { font-weight: 700; }
+html[data-theme="a"] .f-card.next { border-left-color: var(--brand); box-shadow: 0 0 0 2px var(--brand-100), 0 1px 2px rgba(31, 35, 40, .06); }
+html[data-theme="a"] .f-card.st-in_progress { border-left-color: var(--warn); }
+html[data-theme="a"] .f-btn { min-height: 52px; }
+html[data-theme="a"] .f-daybar button { border-color: rgba(255, 255, 255, .4); }
+
+/* ------------------------------------------------------------------ B · „Близък“ — warm, roomy, rounded */
+html[data-theme="b"] {
+  --font: "Rubik", "Segoe UI", Arial, sans-serif; --fs: 15.5px;
+  --brand: #2957c8; --brand-700: #2048a8; --brand-800: #1a3a87; --brand-50: #eaf0fd; --brand-100: #d3e0fb; --brand-200: #a9c1f5;
+  --ink: #2a2420; --ink-2: #4a4139; --muted: #75695d; --line: #ebe4d9; --line-2: #d9cfc0; --bg: #f8f3ea; --surface-2: #fcf9f3;
+  --info: #2957c8; --info-bg: #eaf0fd;
+  --r: 16px; --r-sm: 10px; --rc: 999px; --rf: 20px; --rchip: 999px;
+  --sh: 0 1px 2px rgba(74, 50, 20, .05), 0 4px 14px rgba(74, 50, 20, .07);
+  --chrome: #2957c8; --chrome-accent: #ffd27a; --accent: #f08a4b; --tint: #f4f7fe;
+}
+html[data-theme="b"] textarea, html[data-theme="b"] :is(.ro-note, .ro-bar, .gs-i, .notif, .wk-cell) { border-radius: 14px; }
+html[data-theme="b"] .btn { min-height: 42px; padding: 8px 18px; font-weight: 500; }
+html[data-theme="b"] .btn-sm { min-height: 34px; padding: 5px 13px; }
+html[data-theme="b"] .table th { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 500; padding: 12px 14px; }
+html[data-theme="b"] .table td { padding: 13px 14px; }
+html[data-theme="b"] .card-h { padding: 16px 20px; } html[data-theme="b"] .card-b { padding: 18px 20px; }
+html[data-theme="b"] .o-main { padding: 26px 32px 36px; }
+html[data-theme="b"] .page-h h1 { font-size: 26px; font-weight: 600; }
+html[data-theme="b"] :is(h2, h3) { font-weight: 600; }
+html[data-theme="b"] .chip { font-weight: 500; padding: 3px 11px; }
+html[data-theme="b"] .o-side { background: #fbf7f0; border-right-color: var(--line); padding: 14px 10px; gap: 4px; }
+html[data-theme="b"] .o-side .nav-item { font-weight: 500; }
+@media (min-width: 1281px) { html[data-theme="b"] .o-side .nav-item { min-height: 44px; font-size: 15px; } }
+html[data-theme="b"] .o-side .nav-item:hover { background: #f1eadd; }
+html[data-theme="b"] .o-side .nav-item.active { background: var(--brand); color: #fff; }
+html[data-theme="b"] .o-side .nav-item.active::before { display: none; }
+html[data-theme="b"] .tab { font-weight: 500; }
+html[data-theme="b"] .f-btn { min-height: 56px; font-weight: 600; }
+
+/* ------------------------------------------------------------------ C · „Контраст“ — bold, high-contrast, signage */
+html[data-theme="c"] {
+  --font: "Sofia Sans", "Segoe UI", Arial, sans-serif; --font-h: "Sofia Sans Condensed", "Sofia Sans", "Arial Narrow", sans-serif; --fs: 16px;
+  --brand: #14171a; --brand-700: #000; --brand-800: #14171a; --brand-50: #fff3b0; --brand-100: #ffe45c; --brand-200: #ffd60a;
+  --ink: #0e1113; --ink-2: #2b3136; --muted: #565e66; --line: #cfd4d9; --line-2: #8d969e; --bg: #f1f1ee; --surface-2: #f7f7f5;
+  --ok: #0f6b32; --ok-bg: #d9f2e1; --okwarn: #4f6b08; --warn: #8a4f00; --warn-bg: #ffe9c2; --danger: #b3141f; --danger-bg: #ffdcdc;
+  --info: #0f4fb0; --info-bg: #dbe8ff; --review: #b23a05; --review-bg: #ffe0cc; --violet: #5a1fc2; --violet-bg: #e8dcff;
+  --r: 3px; --r-sm: 2px; --rc: 3px; --rf: 6px; --rchip: 2px; --sh: none;
+  --chrome: #14171a; --chrome-accent: #ffd60a; --accent: #c99700; --tint: #fff9d6;
+}
+html[data-theme="c"] a { text-decoration: underline; text-underline-offset: 2px; }
+html[data-theme="c"] .lane-who b a { text-decoration: none; }
+html[data-theme="c"] :is(h1, h2, h3, .panel-title) { font-weight: 800; letter-spacing: .01em; }
+html[data-theme="c"] .page-h h1 { font-size: 32px; text-transform: uppercase; line-height: 1.05; }
+html[data-theme="c"] .card-h h2 { font-size: 20px; }
+html[data-theme="c"] .btn { border: 1.5px solid var(--ink); font-weight: 700; }
+html[data-theme="c"] .btn-ghost { border-color: transparent; }
+html[data-theme="c"] .btn-danger { border-color: var(--danger); }
+html[data-theme="c"] .btn-ghost:hover, html[data-theme="c"] .btn.on { background: var(--brand-50); }
+html[data-theme="c"] .btn.on { border-color: var(--ink); color: var(--ink); }
+html[data-theme="c"] :is(.card, .kpi, .board, .board-panel, .decision, .today-strip, .table-wrap:not(.card .table-wrap)) { border: 1.5px solid var(--ink); }
+html[data-theme="c"] .o-top { border-bottom: 3px solid var(--ink); }
+html[data-theme="c"] .table th { color: var(--ink); font-weight: 800; font-size: 12.5px; border-bottom: 1.5px solid var(--ink); }
+html[data-theme="c"] .chip { font-weight: 800; text-transform: uppercase; letter-spacing: .04em; font-size: 11.5px; padding: 2px 8px; }
+html[data-theme="c"] .chip-ok { background: var(--ok); color: #fff; } html[data-theme="c"] .chip-okwarn { background: var(--okwarn); color: #fff; }
+html[data-theme="c"] .chip-warn { background: var(--warn); color: #fff; } html[data-theme="c"] .chip-danger { background: var(--danger); color: #fff; }
+html[data-theme="c"] .chip-info { background: var(--info); color: #fff; } html[data-theme="c"] .chip-review { background: var(--review); color: #fff; }
+html[data-theme="c"] .chip-violet { background: var(--violet); color: #fff; }
+html[data-theme="c"] .chip-muted { background: #fff; color: var(--ink-2); box-shadow: inset 0 0 0 1.5px var(--line-2); }
+html[data-theme="c"] .chip-phase { border-color: var(--ink); color: var(--ink); }
+html[data-theme="c"] .blk { border-left-width: 6px; font-size: 12.5px; }
+html[data-theme="c"] .o-side { background: #14171a; border-right-color: #14171a; }
+html[data-theme="c"] .o-side .nav-item { color: #e3e6e8; font-weight: 700; }
+html[data-theme="c"] .o-side select { color: var(--ink); }
+@media (min-width: 1281px) { html[data-theme="c"] .o-side .nav-item { font-size: 16px; } }
+html[data-theme="c"] .o-side .nav-item:hover { background: rgba(255, 255, 255, .1); }
+html[data-theme="c"] .o-side .nav-item.active { background: #ffd60a; color: #14171a; }
+html[data-theme="c"] .o-side .nav-item.active::before { display: none; }
+html[data-theme="c"] .o-side :is(.nav-group, .nav-note, .nav-out) { color: #9aa3ab; }
+html[data-theme="c"] .o-side :is(.nav-group, .nav-foot) { border-top-color: rgba(255, 255, 255, .18); }
+html[data-theme="c"] .o-side .nav-sep { background: rgba(255, 255, 255, .18); }
+html[data-theme="c"] .o-side :is(label, .lbl, .small, .muted) { color: #b9c0c6; }
+html[data-theme="c"] .tab { font-weight: 700; } html[data-theme="c"] .tab.active { color: var(--ink); border-bottom-width: 4px; }
+html[data-theme="c"] .f-btn { font-weight: 800; border: 2px solid var(--ink); min-height: 58px; font-size: 17px; }
+html[data-theme="c"] .f-btn.primary { background: #ffd60a; color: #14171a; border-color: #14171a; }
+html[data-theme="c"] .f-btn.danger { border-color: var(--danger); }
+html[data-theme="c"] .f-btn.ghost { border-color: transparent; }
+html[data-theme="c"] .f-btn.light { border-color: rgba(255, 255, 255, .6); }
+html[data-theme="c"] :is(.f-card, .f-hero, .f-sec) { box-shadow: 0 0 0 1.5px var(--ink); }
+html[data-theme="c"] .f-card.next { box-shadow: 0 0 0 3px var(--ink), 4px 4px 0 3px #ffd60a; }
+html[data-theme="c"] .f-client { font-size: 21px; font-weight: 800; }
+html[data-theme="c"] .f-hello { font-size: 22px; font-weight: 800; }
+
+/* ------------------------------------------------------------------ D · „Тих лукс“ — quiet, premium, editorial */
+html[data-theme="d"] {
+  --font: "Golos Text", "Segoe UI", Arial, sans-serif; --font-h: "Source Serif 4", Georgia, serif; --fs: 15px;
+  --brand: #16433f; --brand-700: #11363a; --brand-800: #0d2a2c; --brand-50: #ecf2f1; --brand-100: #d5e3e0; --brand-200: #adc8c3;
+  --ink: #1c2320; --ink-2: #3d4742; --muted: #676d67; --line: #e5e0d6; --line-2: #cfc8ba; --bg: #f5f2ec; --surface-2: #faf8f4;
+  --ok: #3d7a2e; --ok-bg: #ebf3e6; --okwarn: #66701f; --okwarn-bg: #f1f2df; --warn: #8a5a14; --warn-bg: #f7eedc; --danger: #9c2f2f; --danger-bg: #f7e6e4;
+  --info: #2d5a86; --info-bg: #e6eef5; --review: #a4501f; --review-bg: #f8eadf; --violet: #5e4390; --violet-bg: #ece7f4; --dark: #3f4743; --dark-bg: #e9e8e3;
+  --r: 2px; --r-sm: 2px; --rc: 2px; --rf: 4px; --rchip: 2px; --sh: none; --sh-lg: 0 20px 50px rgba(28, 35, 32, .18);
+  --chrome: #16433f; --chrome-accent: #c9a961; --accent: #a8873f; --tint: #f4f7f5;
+}
+html[data-theme="d"] :is(h1, h2, h3, .panel-title) { font-weight: 600; letter-spacing: -.005em; }
+html[data-theme="d"] .page-h h1 { font-size: 31px; font-weight: 500; letter-spacing: -.015em; }
+html[data-theme="d"] .page-h { margin-bottom: 24px; }
+html[data-theme="d"] .card-h h2 { font-size: 18.5px; }
+html[data-theme="d"] .kpi-v { font-size: 30px; font-weight: 500; }
+html[data-theme="d"] .o-main { padding: 30px 40px 40px; }
+html[data-theme="d"] .card-h { padding: 16px 20px; } html[data-theme="d"] .card-b { padding: 18px 20px; }
+html[data-theme="d"] .btn { font-weight: 500; letter-spacing: .01em; }
+html[data-theme="d"] .table th { background: #fff; font-size: 11px; letter-spacing: .1em; font-weight: 500; border-bottom: 1px solid var(--ink-2); padding: 12px 14px; }
+html[data-theme="d"] .table td { padding: 12px 14px; }
+html[data-theme="d"] .chip { background: transparent; box-shadow: inset 0 0 0 1px currentColor; font-weight: 500; letter-spacing: .02em; padding: 2px 9px; }
+html[data-theme="d"] .chip-dark { background: var(--dark); }
+html[data-theme="d"] .o-side { background: var(--bg); padding: 16px 12px; }
+html[data-theme="d"] .o-side .nav-item { font-weight: 400; }
+@media (min-width: 1281px) { html[data-theme="d"] .o-side .nav-item { font-size: 15px; } }
+html[data-theme="d"] .o-side .nav-item:hover { background: #ebe7de; }
+html[data-theme="d"] .o-side .nav-item.active { background: transparent; color: var(--brand-800); font-weight: 600; }
+html[data-theme="d"] .o-side .nav-item.active::before { left: -12px; background: var(--accent); width: 2px; top: 6px; bottom: 6px; }
+html[data-theme="d"] .tab { font-weight: 500; } html[data-theme="d"] .tab.active { border-bottom-width: 2px; border-bottom-color: var(--accent); }
+html[data-theme="d"] .f-btn { font-weight: 500; letter-spacing: .01em; }
+html[data-theme="d"] :is(.f-card, .f-hero, .f-sec) { box-shadow: 0 0 0 1px var(--line); }
+html[data-theme="d"] .f-card.next { box-shadow: 0 0 0 1px var(--brand); }
+html[data-theme="d"] .f-client { font-weight: 600; font-size: 19px; }
+
+/* ------------------------------------------------------------------ Theme switcher (not part of any design) */
+.ds-switch { position: fixed; right: 12px; bottom: 12px; z-index: 9998; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 10px; background: #14202d; box-shadow: 0 6px 20px rgba(0, 0, 0, .3); font: 600 12.5px/1 "Segoe UI", Arial, sans-serif; }
+.ds-switch span { color: #9fb0c0; padding: 0 8px 0 6px; }
+.ds-switch button { border: 0; background: transparent; color: #dbe4ec; padding: 8px 10px; border-radius: 7px; cursor: pointer; font: inherit; white-space: nowrap; }
+.ds-switch button:hover { background: rgba(255, 255, 255, .1); }
+.ds-switch button[aria-pressed="true"] { background: #fff; color: #14202d; }
+html.ds-shot :is(.ds-switch, .proto-ribbon, .proto-chip, .role-select, .stage-fab) { display: none !important; }
+@media (max-width: 720px) { .ds-switch span { display: none; } .ds-switch button { padding: 8px 7px; } }
+@media print { .ds-switch { display: none; } }
